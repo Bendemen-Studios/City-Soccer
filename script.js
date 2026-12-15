@@ -38,3 +38,20 @@ const closeCookieNotice=()=>{try{localStorage.setItem(cookieStorageKey,'acknowle
 try{if(localStorage.getItem(cookieStorageKey)!=='acknowledged')openCookieNotice()}catch(error){openCookieNotice()}
 cookieConfirm.addEventListener('click',closeCookieNotice);
 document.querySelector('[data-open-cookie-settings]').addEventListener('click',openCookieNotice);
+
+
+// Smooth-scroll internal links without putting a fragment in the address bar.
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[data-scroll-target]');
+  if (!link) return;
+  const targetId = link.getAttribute('data-scroll-target');
+  const target = document.getElementById(targetId);
+  if (!target) return;
+  event.preventDefault();
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (window.location.pathname !== '/') {
+    window.history.pushState({}, '', '/');
+  } else {
+    window.history.replaceState({}, '', '/');
+  }
+});
