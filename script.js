@@ -71,24 +71,11 @@
   var acceptAnalytics = document.querySelector('#cookie-accept');
   var rejectAnalytics = document.querySelector('#cookie-reject');
   var cookieStorageKey = 'bendemen-city-soccer-consent-v1';
-  // Replace this with the GA4 Measurement ID (format: G-XXXXXXXXXX).
-  var googleAnalyticsId = 'G-8TG2PCT05C';
-
-  function loadGoogleAnalytics() {
-    if (!/^G-[A-Z0-9]+$/.test(googleAnalyticsId)) return;
-    if (window.googleAnalyticsLoaded) return;
-    window.googleAnalyticsLoaded = true;
+  // Google Tag Manager is the single analytics entry point and loads after consent.
+  function loadGoogleTagManager() {
+    if (window.googleTagManagerLoaded) return;
+    window.googleTagManagerLoaded = true;
     window.dataLayer = window.dataLayer || [];
-    function gtag(){ window.dataLayer.push(arguments); }
-    window.gtag = gtag;
-    gtag('js', new Date());
-    gtag('config', googleAnalyticsId, { anonymize_ip: true });
-    var script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(googleAnalyticsId);
-    document.head.appendChild(script);
-
-    // Google Tag Manager is also loaded only after analytics consent.
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     var tagManagerScript = document.createElement('script');
     tagManagerScript.async = true;
@@ -99,7 +86,7 @@
   function saveConsent(choice) {
     try { localStorage.setItem(cookieStorageKey, choice); } catch (error) {}
     if (cookieNotice) cookieNotice.hidden = true;
-    if (choice === 'analytics') loadGoogleAnalytics();
+    if (choice === 'analytics') loadGoogleTagManager();
   }
 
   function openCookieNotice() {
@@ -110,7 +97,7 @@
 
   var storedConsent = null;
   try { storedConsent = localStorage.getItem(cookieStorageKey); } catch (error) {}
-  if (storedConsent === 'analytics') loadGoogleAnalytics();
+  if (storedConsent === 'analytics') loadGoogleTagManager();
   else if (storedConsent !== 'necessary') openCookieNotice();
 
   if (acceptAnalytics) acceptAnalytics.addEventListener('click', function () { saveConsent('analytics'); });
