@@ -39,5 +39,21 @@ try{if(localStorage.getItem(cookieStorageKey)!=='acknowledged')openCookieNotice(
 cookieConfirm.addEventListener('click',closeCookieNotice);
 document.querySelector('[data-open-cookie-settings]').addEventListener('click',openCookieNotice);
 
-// Keep navigation on the homepage while scrolling to the selected section.
-document.addEventListener('click',event=>{const link=event.target.closest('a[data-scroll-target]');if(!link)return;const target=document.getElementById(link.getAttribute('data-scroll-target'));if(!target)return;event.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});});
+// Clean section routes: URLs stay shareable while each route scrolls to its section.
+const sectionRoutes={main:'/main',home:'/',over:'/over',samen:'/samen',vragen:'/vragen',aanmelden:'/aanmelden'};
+const routeTargets={'/main':'main','/':'home','/over':'over','/samen':'samen','/vragen':'vragen','/aanmelden':'aanmelden'};
+function scrollToRoute(path,behavior='smooth'){
+  const target=document.getElementById(routeTargets[path]||'home');
+  if(target)target.scrollIntoView({behavior,block:'start'});
+}
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a[data-scroll-target]');
+  if(!link)return;
+  const path=sectionRoutes[link.getAttribute('data-scroll-target')];
+  if(!path)return;
+  event.preventDefault();
+  if(location.pathname!==path)history.pushState({},'',path);
+  scrollToRoute(path);
+});
+window.addEventListener('popstate',()=>scrollToRoute(location.pathname));
+if(routeTargets[location.pathname])window.addEventListener('load',()=>scrollToRoute(location.pathname,'auto'));
