@@ -95,39 +95,5 @@
   <div class="cookie-notice-copy"><span class="cookie-eyebrow">JOUW PRIVACY</span><h2 id="cookie-title">Een kleine cookie-mededeling</h2><p id="cookie-description">Deze website gebruikt lokale browseropslag en externe diensten. De exacte analyticsconfiguratie wordt nog gecontroleerd. Lees meer over de gebruikte technieken en tracking in ons <a href="cookiebeleid.html">Cookie Beleid</a>.</p></div>
   <div class="cookie-notice-actions"><button type="button" class="cookie-button" id="cookie-confirm">Begrepen</button><a href="cookiebeleid.html">Meer informatie</a></div>
 </div>
-<script>
-/* Route fallback: run independently of the main site script. */
-(function(){
-  const routeIds={'/':'home','/main':'main','/over':'over','/samen':'samen','/vragen':'vragen','/aanmelden':'aanmelden'};
-  function go(path,behavior){
-    const clean=path.replace(/\\/+$/,'')||'/';
-    const id=routeIds[clean]||'home';
-    const target=document.getElementById(id);
-    if(!target)return;
-    const header=document.querySelector('.site-header');
-    const top=target.getBoundingClientRect().top+window.scrollY-(header?header.offsetHeight:0)-12;
-    window.scrollTo({top:Math.max(0,top),behavior:behavior||'auto'});
-  }
-  function restore(){
-    go(location.pathname,'auto');
-    setTimeout(()=>go(location.pathname,'auto'),250);
-    setTimeout(()=>go(location.pathname,'auto'),800);
-  }
-  document.addEventListener('DOMContentLoaded',restore);
-  window.addEventListener('load',restore);
-  window.addEventListener('pageshow',restore);
-  window.addEventListener('popstate',restore);
-  document.addEventListener('click',function(e){
-    const link=e.target.closest&&e.target.closest('a[data-scroll-target]');
-    if(!link)return;
-    const id=link.getAttribute('data-scroll-target');
-    if(!Object.values(routeIds).includes(id))return;
-    e.preventDefault();
-    const path=Object.keys(routeIds).find(key=>routeIds[key]===id)||'/';
-    history.pushState({},'',path);
-    go(path,'smooth');
-  });
-})();
-</script>
 <script src="script.js"></script>
 </body></html>
