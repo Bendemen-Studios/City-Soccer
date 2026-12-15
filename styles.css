@@ -77,3 +77,16 @@ body{background:#fff;color:#111}
  .menu-toggle span{background:#111}
  .value-card,.value-card+.value-card{border-color:#d4d7db}
 }
+
+/* Black header to match the brand accents */
+.site-header{background:#111!important;color:#fff!important;border-bottom-color:#333}
+.site-header .primary-nav{color:#e8e8e8}
+.site-header .primary-nav a:not(.nav-cta):hover{color:#fff}
+.site-header .nav-cta,.site-header .primary-nav .nav-cta{background:#fff;color:#111}
+.site-header .menu-toggle span{background:#fff}
+@media(max-width:650px){
+ .site-header .primary-nav{background:#111;border-top-color:#333}
+ .site-header .primary-nav a{color:#eee;border-bottom-color:#333}
+ .site-header .primary-nav .nav-cta{background:#fff;color:#111}
+ .site-header .menu-toggle span{background:#fff}
+}
