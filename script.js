@@ -28,3 +28,13 @@ signup.addEventListener('submit',async event=>{
     submitButton.innerHTML=originalButtonText;
   }
 });
+
+// Cookie notice: this site stores only the visitor's acknowledgement locally.
+const cookieNotice=document.querySelector('#cookie-notice');
+const cookieConfirm=document.querySelector('#cookie-confirm');
+const cookieStorageKey='bendemen-city-soccer-cookie-notice-v1';
+const openCookieNotice=()=>{cookieNotice.hidden=false;cookieConfirm.focus()};
+const closeCookieNotice=()=>{try{localStorage.setItem(cookieStorageKey,'acknowledged')}catch(error){}cookieNotice.hidden=true};
+try{if(localStorage.getItem(cookieStorageKey)!=='acknowledged')openCookieNotice()}catch(error){openCookieNotice()}
+cookieConfirm.addEventListener('click',closeCookieNotice);
+document.querySelector('[data-open-cookie-settings]').addEventListener('click',openCookieNotice);
