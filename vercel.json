@@ -1,11 +1,1 @@
-{
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "rewrites": [
-    { "source": "/over", "destination": "/" },
-    { "source": "/samen", "destination": "/" },
-    { "source": "/vragen", "destination": "/" },
-    { "source": "/aanmelden", "destination": "/" },
-    { "source": "/main", "destination": "/" }
-  ]
-}
+{}
