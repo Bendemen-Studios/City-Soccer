@@ -39,40 +39,47 @@ try{if(localStorage.getItem(cookieStorageKey)!=='acknowledged')openCookieNotice(
 cookieConfirm.addEventListener('click',closeCookieNotice);
 document.querySelector('[data-open-cookie-settings]').addEventListener('click',openCookieNotice);
 
-// Clean section routes: support direct visits, internal links and browser back/forward.
+// Clean section routes: direct URLs, internal navigation and browser history.
 const sectionRoutes={main:'/main',home:'/',over:'/over',samen:'/samen',vragen:'/vragen',aanmelden:'/aanmelden'};
 const routeTargets={'/':'home','/main':'main','/over':'over','/samen':'samen','/vragen':'vragen','/aanmelden':'aanmelden'};
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 function normalizeRoute(path){
-  const clean=path.replace(/\\/+$/,'')||'/';
+  const clean=path.replace(/\/+$/,'')||'/';
   return Object.prototype.hasOwnProperty.call(routeTargets,clean)?clean:'/';
 }
-function scrollToRoute(path,behavior='smooth'){
-  const route=normalizeRoute(path);
-  const target=document.getElementById(routeTargets[route]);
+function scrollToRoute(path,behavior='auto'){
+  const target=document.getElementById(routeTargets[normalizeRoute(path)]);
   if(!target)return;
   const header=document.querySelector('.site-header');
-  const offset=(header?.getBoundingClientRect().height||0)+16;
+  const offset=(header?.getBoundingClientRect().height||0)+20;
   const top=target.getBoundingClientRect().top+window.scrollY-offset;
   window.scrollTo({top:Math.max(0,top),behavior});
 }
-function navigateToSection(section,behavior='smooth'){
+function restoreRoute(){
+  const path=normalizeRoute(location.pathname);
+  // Repeat after layout settles (fonts/images and mobile header can change page geometry).
+  scrollToRoute(path,'auto');
+  requestAnimationFrame(()=>scrollToRoute(path,'auto'));
+  setTimeout(()=>scrollToRoute(path,'auto'),150);
+  setTimeout(()=>scrollToRoute(path,'auto'),600);
+}
+function navigateToSection(section){
   const path=sectionRoutes[section];
   if(!path)return;
   if(normalizeRoute(location.pathname)!==path)history.pushState({},'',path);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>scrollToRoute(path,behavior)));
+  scrollToRoute(path,'smooth');
+  setTimeout(()=>scrollToRoute(path,'auto'),450);
 }
 document.addEventListener('click',event=>{
-  const link=event.target instanceof Element?event.target.closest('a[data-scroll-target]'):null;
+  const link=event.target.closest?.('a[data-scroll-target]');
   if(!link)return;
   const section=link.getAttribute('data-scroll-target');
   if(!sectionRoutes[section])return;
   event.preventDefault();
   navigateToSection(section);
 });
-function restoreRoute(){
-  scrollToRoute(location.pathname,'auto');
-}
 window.addEventListener('popstate',restoreRoute);
-window.addEventListener('pageshow',()=>requestAnimationFrame(()=>requestAnimationFrame(restoreRoute)));
+window.addEventListener('pageshow',restoreRoute);
 window.addEventListener('load',restoreRoute);
-if(document.readyState==='complete')requestAnimationFrame(()=>requestAnimationFrame(restoreRoute));
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restoreRoute,{once:true});
+else restoreRoute();
