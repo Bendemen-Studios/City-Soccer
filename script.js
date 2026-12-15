@@ -39,44 +39,33 @@ try{if(localStorage.getItem(cookieStorageKey)!=='acknowledged')openCookieNotice(
 cookieConfirm.addEventListener('click',closeCookieNotice);
 document.querySelector('[data-open-cookie-settings]').addEventListener('click',openCookieNotice);
 
-// Clean section routes: direct URLs, internal navigation and browser history.
+// Clean section routes: use the browser's native element scrolling.
 const sectionRoutes={main:'/main',home:'/',over:'/over',samen:'/samen',vragen:'/vragen',aanmelden:'/aanmelden'};
 const routeTargets={'/':'home','/main':'main','/over':'over','/samen':'samen','/vragen':'vragen','/aanmelden':'aanmelden'};
-if('scrollRestoration' in history)history.scrollRestoration='manual';
-function normalizeRoute(path){
+function routeSection(path){
   const clean=path.replace(/\/+$/,'')||'/';
-  return Object.prototype.hasOwnProperty.call(routeTargets,clean)?clean:'/';
+  return document.getElementById(routeTargets[clean]||'home');
 }
-function scrollToRoute(path,behavior='auto'){
-  const target=document.getElementById(routeTargets[normalizeRoute(path)]);
+function scrollToRoute(path){
+  const target=routeSection(path);
   if(!target)return;
-  const header=document.querySelector('.site-header');
-  const offset=(header?.getBoundingClientRect().height||0)+20;
-  const top=target.getBoundingClientRect().top+window.scrollY-offset;
-  window.scrollTo({top:Math.max(0,top),behavior});
+  target.scrollIntoView({behavior:'auto',block:'start'});
 }
 function restoreRoute(){
-  const path=normalizeRoute(location.pathname);
-  // Repeat after layout settles (fonts/images and mobile header can change page geometry).
-  scrollToRoute(path,'auto');
-  requestAnimationFrame(()=>scrollToRoute(path,'auto'));
-  setTimeout(()=>scrollToRoute(path,'auto'),150);
-  setTimeout(()=>scrollToRoute(path,'auto'),600);
-}
-function navigateToSection(section){
-  const path=sectionRoutes[section];
-  if(!path)return;
-  if(normalizeRoute(location.pathname)!==path)history.pushState({},'',path);
-  scrollToRoute(path,'smooth');
-  setTimeout(()=>scrollToRoute(path,'auto'),450);
+  scrollToRoute(location.pathname);
+  requestAnimationFrame(()=>scrollToRoute(location.pathname));
+  setTimeout(()=>scrollToRoute(location.pathname),300);
 }
 document.addEventListener('click',event=>{
   const link=event.target.closest?.('a[data-scroll-target]');
   if(!link)return;
   const section=link.getAttribute('data-scroll-target');
-  if(!sectionRoutes[section])return;
+  const path=sectionRoutes[section];
+  if(!path)return;
   event.preventDefault();
-  navigateToSection(section);
+  if(location.pathname!==path)history.pushState({},'',path);
+  const target=document.getElementById(section);
+  if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
 });
 window.addEventListener('popstate',restoreRoute);
 window.addEventListener('pageshow',restoreRoute);
