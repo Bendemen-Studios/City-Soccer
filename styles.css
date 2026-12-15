@@ -90,3 +90,25 @@ body{background:#fff;color:#111}
  .site-header .primary-nav .nav-cta{background:#fff;color:#111}
  .site-header .menu-toggle span{background:#fff}
 }
+
+
+/* Footer met duidelijke linkgroepen */
+.footer-main{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:42px;padding:24px 0 42px;align-items:start}
+.footer-brand-column>p{font-size:11px;line-height:1.7;color:#c3c6ca;margin:18px 0 0}
+.footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.footer-links h2{font:700 12px var(--display);letter-spacing:1px;margin:2px 0 7px;color:#fff}
+.footer-links>a,.cookie-settings-link{font:400 11px var(--body);color:#c3c6ca;transition:color .2s}
+.footer-links>a:hover,.cookie-settings-link:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.cookie-settings-link{border:0;padding:0;background:none;cursor:pointer;text-align:left}
+.footer-main .back-top{white-space:nowrap;margin:2px 0 0}
+.cookie-notice{position:fixed;z-index:30;left:24px;right:24px;bottom:24px;max-width:760px;margin-left:auto;padding:25px 28px;background:#fff;color:#111;border:1px solid #dedfe2;box-shadow:0 18px 70px #0003;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.cookie-notice[hidden]{display:none}
+.cookie-eyebrow{font-size:9px;font-weight:700;letter-spacing:1.5px;color:#666}
+.cookie-notice h2{font:650 22px/1.1 var(--display);letter-spacing:-.5px;margin:9px 0}
+.cookie-notice p{font-size:11px;line-height:1.7;color:#555;margin:0;max-width:470px}
+.cookie-notice p a{text-decoration:underline;text-underline-offset:3px;color:#111}
+.cookie-notice-actions{display:flex;flex-direction:column;align-items:center;gap:12px;flex-shrink:0}
+.cookie-button{background:#111;color:#fff;border:0;border-radius:2px;padding:12px 20px;font:700 11px var(--body);cursor:pointer}
+.cookie-notice-actions>a{font-size:10px;color:#555;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:850px){.footer-main{grid-template-columns:1fr 1fr;gap:32px}.footer-main .back-top{margin:0}}
+@media(max-width:650px){.footer-main{grid-template-columns:1fr 1fr;gap:30px 18px;padding:20px 0 32px}.footer-brand-column{grid-column:1/-1}.footer-main .back-top{grid-column:1/-1}.cookie-notice{left:12px;right:12px;bottom:12px;padding:20px;display:block}.cookie-notice h2{font-size:20px}.cookie-notice-actions{flex-direction:row;justify-content:flex-start;margin-top:18px}.cookie-notice-actions>a{margin-left:4px}}
