@@ -1,0 +1,12 @@
+# Send clean section URLs to the single-page website.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Existing files and directories should continue to load normally.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Load the homepage for the clean section routes; script.js scrolls to the section.
+  RewriteRule ^(main|over|samen|vragen|aanmelden)/?$ index.html [L]
+</IfModule>
