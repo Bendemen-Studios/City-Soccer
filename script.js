@@ -72,7 +72,7 @@
   var rejectAnalytics = document.querySelector('#cookie-reject');
   var cookieStorageKey = 'bendemen-city-soccer-consent-v1';
   // Replace this with the GA4 Measurement ID (format: G-XXXXXXXXXX).
-  var googleAnalyticsId = 'GA4_MEASUREMENT_ID';
+  var googleAnalyticsId = 'G-8TG2PCT05C';
 
   function loadGoogleAnalytics() {
     if (!/^G-[A-Z0-9]+$/.test(googleAnalyticsId)) return;
