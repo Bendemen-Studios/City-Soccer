@@ -66,16 +66,28 @@
     });
   }
 
-  // Privacy choices: analytics is loaded only after explicit consent.
+  // Google Consent Mode: deny optional storage until the visitor grants analytics consent.
   var cookieNotice = document.querySelector('#cookie-notice');
   var acceptAnalytics = document.querySelector('#cookie-accept');
   var rejectAnalytics = document.querySelector('#cookie-reject');
   var cookieStorageKey = 'bendemen-city-soccer-consent-v1';
-  // Google Tag Manager is the single analytics entry point and loads after consent.
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+  window.gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted'
+  });
+
+  // Load the GTM container so Google's installation checker can detect it.
+  // Optional analytics/ad tags remain blocked by the consent defaults above.
   function loadGoogleTagManager() {
     if (window.googleTagManagerLoaded) return;
     window.googleTagManagerLoaded = true;
-    window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     var tagManagerScript = document.createElement('script');
     tagManagerScript.async = true;
@@ -86,7 +98,18 @@
   function saveConsent(choice) {
     try { localStorage.setItem(cookieStorageKey, choice); } catch (error) {}
     if (cookieNotice) cookieNotice.hidden = true;
-    if (choice === 'analytics') loadGoogleTagManager();
+    if (choice === 'analytics') {
+      window.gtag('consent', 'update', {
+        analytics_storage: 'granted'
+      });
+    } else {
+      window.gtag('consent', 'update', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+    }
   }
 
   function openCookieNotice() {
@@ -97,8 +120,14 @@
 
   var storedConsent = null;
   try { storedConsent = localStorage.getItem(cookieStorageKey); } catch (error) {}
-  if (storedConsent === 'analytics') loadGoogleTagManager();
-  else if (storedConsent !== 'necessary') openCookieNotice();
+  if (storedConsent === 'analytics') {
+    window.gtag('consent', 'update', { analytics_storage: 'granted' });
+  } else if (storedConsent !== 'necessary') {
+    openCookieNotice();
+  }
+
+  // Load GTM after setting the default consent state.
+  loadGoogleTagManager();
 
   if (acceptAnalytics) acceptAnalytics.addEventListener('click', function () { saveConsent('analytics'); });
   if (rejectAnalytics) rejectAnalytics.addEventListener('click', function () { saveConsent('necessary'); });
