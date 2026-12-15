@@ -66,25 +66,48 @@
     });
   }
 
-  // Cookie notice
+  // Privacy choices: analytics is loaded only after explicit consent.
   var cookieNotice = document.querySelector('#cookie-notice');
-  var cookieConfirm = document.querySelector('#cookie-confirm');
-  var cookieStorageKey = 'bendemen-city-soccer-cookie-notice-v1';
+  var acceptAnalytics = document.querySelector('#cookie-accept');
+  var rejectAnalytics = document.querySelector('#cookie-reject');
+  var cookieStorageKey = 'bendemen-city-soccer-consent-v1';
+  // Replace this with the GA4 Measurement ID (format: G-XXXXXXXXXX).
+  var googleAnalyticsId = 'GA4_MEASUREMENT_ID';
+
+  function loadGoogleAnalytics() {
+    if (!/^G-[A-Z0-9]+$/.test(googleAnalyticsId)) return;
+    if (window.googleAnalyticsLoaded) return;
+    window.googleAnalyticsLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', googleAnalyticsId, { anonymize_ip: true });
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(googleAnalyticsId);
+    document.head.appendChild(script);
+  }
+
+  function saveConsent(choice) {
+    try { localStorage.setItem(cookieStorageKey, choice); } catch (error) {}
+    if (cookieNotice) cookieNotice.hidden = true;
+    if (choice === 'analytics') loadGoogleAnalytics();
+  }
+
   function openCookieNotice() {
     if (!cookieNotice) return;
     cookieNotice.hidden = false;
-    if (cookieConfirm) cookieConfirm.focus();
+    if (acceptAnalytics) acceptAnalytics.focus();
   }
-  function closeCookieNotice() {
-    try { localStorage.setItem(cookieStorageKey, 'acknowledged'); } catch (error) {}
-    if (cookieNotice) cookieNotice.hidden = true;
-  }
-  try {
-    if (localStorage.getItem(cookieStorageKey) !== 'acknowledged') openCookieNotice();
-  } catch (error) {
-    openCookieNotice();
-  }
-  if (cookieConfirm) cookieConfirm.addEventListener('click', closeCookieNotice);
+
+  var storedConsent = null;
+  try { storedConsent = localStorage.getItem(cookieStorageKey); } catch (error) {}
+  if (storedConsent === 'analytics') loadGoogleAnalytics();
+  else if (storedConsent !== 'necessary') openCookieNotice();
+
+  if (acceptAnalytics) acceptAnalytics.addEventListener('click', function () { saveConsent('analytics'); });
+  if (rejectAnalytics) rejectAnalytics.addEventListener('click', function () { saveConsent('necessary'); });
   var cookieSettings = document.querySelector('[data-open-cookie-settings]');
   if (cookieSettings) cookieSettings.addEventListener('click', openCookieNotice);
 
