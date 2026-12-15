@@ -21,8 +21,10 @@ python3 -m http.server 8080
 - `script.js` — mobile navigation, FAQ accordion and form handling
 - `Bendemen City Soccer.png` — official logo, favicon and Apple touch icon
 
-## Important: application delivery
+## Application delivery
 
-The current signup form validates the fields in the browser and opens the visitor's default email application with the application details prefilled. The visitor must press Send. This static repository does not yet include a server endpoint or database, so applications are not stored automatically. Replace `contact@bendemen.com` in `index.html` if a different recipient address should be used.
+The signup form sends submissions asynchronously to `info@bendemen.nl` through FormSubmit. Visitors stay on the website and receive an on-page success or error message. The recipient must activate the form by clicking the confirmation link in the first activation email from FormSubmit. Until activation, FormSubmit queues submissions temporarily; check the inbox and spam folder. FormSubmit is an external service and processes the submitted contact details to deliver the email.
 
-Before launch, confirm the official recipient email, playing location and schedule. The site does not publish unverified dates or addresses.
+The form uses FormSubmit spam protection and a honeypot field. No database or local copy of applications is maintained by this static website.
+
+Before launch, confirm the playing location and schedule. The site does not publish unverified dates or addresses.
