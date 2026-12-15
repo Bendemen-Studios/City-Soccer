@@ -113,3 +113,4 @@ body{background:#fff;color:#111}
 .cookie-notice-actions>a{font-size:10px;color:#555;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:850px){.footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 28px}.footer-main .back-top{margin:0}}
 @media(max-width:650px){.footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;padding:20px 0 32px}.footer-brand-column{grid-column:1/-1}.footer-main .back-top{grid-column:1/-1}.cookie-notice{left:12px;right:12px;bottom:12px;padding:20px;display:block}.cookie-notice h2{font-size:20px}.cookie-notice-actions{flex-direction:row;justify-content:flex-start;margin-top:18px}.cookie-notice-actions>a{margin-left:4px}}
+\n.cookie-button-secondary{background:#fff;color:#111;border:1px solid #bbb}.cookie-notice-actions .cookie-button{white-space:nowrap}\n
