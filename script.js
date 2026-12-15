@@ -1,74 +1,159 @@
-const menuButton=document.querySelector('.menu-toggle');const navigation=document.querySelector('.primary-nav');menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!open));menuButton.setAttribute('aria-label',open?'Menu openen':'Menu sluiten');navigation.classList.toggle('open',!open)});navigation.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Menu openen');navigation.classList.remove('open')}));document.querySelector('#year').textContent=new Date().getFullYear();document.querySelectorAll('.faq-list details').forEach(detail=>detail.addEventListener('toggle',()=>{if(detail.open)document.querySelectorAll('.faq-list details').forEach(other=>{if(other!==detail)other.open=false})}));const signup=document.querySelector('#signup-form');
-const feedback=document.querySelector('#form-feedback');
-const submitButton=signup.querySelector('button[type="submit"]');
-signup.addEventListener('submit',async event=>{
-  event.preventDefault();
-  if(!signup.reportValidity())return;
-  if(signup.querySelector('[name="_honey"]').value)return;
-  const originalButtonText=submitButton.innerHTML;
-  submitButton.disabled=true;
-  submitButton.textContent='Verzenden…';
-  feedback.textContent='Je aanmelding wordt veilig verzonden. Een moment geduld…';
-  try{
-    const response=await fetch('https://formsubmit.co/ajax/info@bendemen.nl',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify(Object.fromEntries(new FormData(signup).entries()))
+// Navigation and page interactions for Bendemen City Soccer.
+(function () {
+  var menuButton = document.querySelector('.menu-toggle');
+  var navigation = document.querySelector('.primary-nav');
+
+  if (menuButton && navigation) {
+    menuButton.addEventListener('click', function () {
+      var isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Menu openen' : 'Menu sluiten');
+      navigation.classList.toggle('open', !isOpen);
     });
-    const result=await response.json();
-    if(!response.ok||result.success!==true&&result.success!=='true'){
-      throw new Error(result.message||'De verzending is niet gelukt.');
-    }
-    feedback.textContent='Bedankt! Je aanmelding is verzonden. We nemen zo snel mogelijk contact met je op.';
-    signup.reset();
-  }catch(error){
-    feedback.textContent='Verzenden is helaas niet gelukt. Controleer je internetverbinding en probeer het opnieuw. Blijft dit gebeuren? Mail dan rechtstreeks naar info@bendemen.nl.';
-  }finally{
-    submitButton.disabled=false;
-    submitButton.innerHTML=originalButtonText;
+
+    navigation.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Menu openen');
+        navigation.classList.remove('open');
+      });
+    });
   }
-});
 
-// Cookie notice: this site stores only the visitor's acknowledgement locally.
-const cookieNotice=document.querySelector('#cookie-notice');
-const cookieConfirm=document.querySelector('#cookie-confirm');
-const cookieStorageKey='bendemen-city-soccer-cookie-notice-v1';
-const openCookieNotice=()=>{cookieNotice.hidden=false;cookieConfirm.focus()};
-const closeCookieNotice=()=>{try{localStorage.setItem(cookieStorageKey,'acknowledged')}catch(error){}cookieNotice.hidden=true};
-try{if(localStorage.getItem(cookieStorageKey)!=='acknowledged')openCookieNotice()}catch(error){openCookieNotice()}
-cookieConfirm.addEventListener('click',closeCookieNotice);
-document.querySelector('[data-open-cookie-settings]').addEventListener('click',openCookieNotice);
+  var year = document.querySelector('#year');
+  if (year) year.textContent = new Date().getFullYear();
 
-// Clean section routes: use the browser's native element scrolling.
-const sectionRoutes={main:'/main',home:'/',over:'/over',samen:'/samen',vragen:'/vragen',aanmelden:'/aanmelden'};
-const routeTargets={'/':'home','/main':'main','/over':'over','/samen':'samen','/vragen':'vragen','/aanmelden':'aanmelden'};
-function routeSection(path){
-  const clean=path.replace(/\/+$/,'')||'/';
-  return document.getElementById(routeTargets[clean]||'home');
-}
-function scrollToRoute(path){
-  const target=routeSection(path);
-  if(!target)return;
-  target.scrollIntoView({behavior:'auto',block:'start'});
-}
-function restoreRoute(){
-  scrollToRoute(location.pathname);
-  requestAnimationFrame(()=>scrollToRoute(location.pathname));
-  setTimeout(()=>scrollToRoute(location.pathname),300);
-}
-document.addEventListener('click',event=>{
-  const link=event.target.closest?.('a[data-scroll-target]');
-  if(!link)return;
-  const section=link.getAttribute('data-scroll-target');
-  const path=sectionRoutes[section];
-  if(!path)return;
-  event.preventDefault();
-  if(location.pathname!==path)history.pushState({},'',path);
-  const target=document.getElementById(section);
-  if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
-});
-window.addEventListener('popstate',restoreRoute);
-window.addEventListener('pageshow',restoreRoute);
-window.addEventListener('load',restoreRoute);
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restoreRoute,{once:true});
-else restoreRoute();
+  document.querySelectorAll('.faq-list details').forEach(function (detail) {
+    detail.addEventListener('toggle', function () {
+      if (!detail.open) return;
+      document.querySelectorAll('.faq-list details').forEach(function (other) {
+        if (other !== detail) other.open = false;
+      });
+    });
+  });
+
+  // Signup form
+  var signup = document.querySelector('#signup-form');
+  if (signup) {
+    var feedback = document.querySelector('#form-feedback');
+    var submitButton = signup.querySelector('button[type="submit"]');
+    signup.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      if (!signup.reportValidity()) return;
+      if (signup.querySelector('[name="_honey"]').value) return;
+      var originalButtonText = submitButton.innerHTML;
+      submitButton.disabled = true;
+      submitButton.textContent = 'Verzenden…';
+      feedback.textContent = 'Je aanmelding wordt veilig verzonden. Een moment geduld…';
+      try {
+        var response = await fetch('https://formsubmit.co/ajax/info@bendemen.nl', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(signup).entries()))
+        });
+        var result = await response.json();
+        if (!response.ok || (result.success !== true && result.success !== 'true')) {
+          throw new Error(result.message || 'De verzending is niet gelukt.');
+        }
+        feedback.textContent = 'Bedankt! Je aanmelding is verzonden. We nemen zo snel mogelijk contact met je op.';
+        signup.reset();
+      } catch (error) {
+        feedback.textContent = 'Verzenden is helaas niet gelukt. Controleer je internetverbinding en probeer het opnieuw. Blijft dit gebeuren? Mail dan rechtstreeks naar info@bendemen.nl.';
+      } finally {
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalButtonText;
+      }
+    });
+  }
+
+  // Cookie notice
+  var cookieNotice = document.querySelector('#cookie-notice');
+  var cookieConfirm = document.querySelector('#cookie-confirm');
+  var cookieStorageKey = 'bendemen-city-soccer-cookie-notice-v1';
+  function openCookieNotice() {
+    if (!cookieNotice) return;
+    cookieNotice.hidden = false;
+    if (cookieConfirm) cookieConfirm.focus();
+  }
+  function closeCookieNotice() {
+    try { localStorage.setItem(cookieStorageKey, 'acknowledged'); } catch (error) {}
+    if (cookieNotice) cookieNotice.hidden = true;
+  }
+  try {
+    if (localStorage.getItem(cookieStorageKey) !== 'acknowledged') openCookieNotice();
+  } catch (error) {
+    openCookieNotice();
+  }
+  if (cookieConfirm) cookieConfirm.addEventListener('click', closeCookieNotice);
+  var cookieSettings = document.querySelector('[data-open-cookie-settings]');
+  if (cookieSettings) cookieSettings.addEventListener('click', openCookieNotice);
+
+  // Clean URLs point to sections on this single-page site.
+  var routes = {
+    '/': 'home',
+    '/main': 'main',
+    '/over': 'over',
+    '/samen': 'samen',
+    '/vragen': 'vragen',
+    '/aanmelden': 'aanmelden'
+  };
+  var sectionRoutes = {
+    home: '/',
+    main: '/main',
+    over: '/over',
+    samen: '/samen',
+    vragen: '/vragen',
+    aanmelden: '/aanmelden'
+  };
+
+  function normalizedPath(path) {
+    var clean = path.replace(/\/+$/, '') || '/';
+    return Object.prototype.hasOwnProperty.call(routes, clean) ? clean : '/';
+  }
+
+  function scrollToPath(path, behavior) {
+    var id = routes[normalizedPath(path)];
+    var target = document.getElementById(id);
+    if (!target) return;
+    var header = document.querySelector('.site-header');
+    var offset = header ? header.offsetHeight : 0;
+    var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo(0, Math.max(0, top));
+  }
+
+  function restoreRoute() {
+    scrollToPath(window.location.pathname, 'auto');
+    window.requestAnimationFrame(function () {
+      scrollToPath(window.location.pathname, 'auto');
+    });
+    window.setTimeout(function () {
+      scrollToPath(window.location.pathname, 'auto');
+    }, 500);
+  }
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('a[data-scroll-target]');
+    if (!link) return;
+    var section = link.getAttribute('data-scroll-target');
+    if (!Object.prototype.hasOwnProperty.call(sectionRoutes, section)) return;
+    event.preventDefault();
+    var path = sectionRoutes[section];
+    if (window.location.pathname !== path) window.history.pushState({}, '', path);
+    var target = document.getElementById(section);
+    if (target) {
+      var header = document.querySelector('.site-header');
+      var offset = header ? header.offsetHeight : 0;
+      var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+  });
+
+  window.addEventListener('popstate', restoreRoute);
+  window.addEventListener('pageshow', restoreRoute);
+  window.addEventListener('load', restoreRoute);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restoreRoute);
+  } else {
+    restoreRoute();
+  }
+})();
