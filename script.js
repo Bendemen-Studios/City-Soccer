@@ -87,6 +87,13 @@
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(googleAnalyticsId);
     document.head.appendChild(script);
+
+    // Google Tag Manager is also loaded only after analytics consent.
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var tagManagerScript = document.createElement('script');
+    tagManagerScript.async = true;
+    tagManagerScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5SWXHTKK';
+    document.head.appendChild(tagManagerScript);
   }
 
   function saveConsent(choice) {
