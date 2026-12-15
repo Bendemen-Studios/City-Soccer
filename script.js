@@ -40,18 +40,10 @@ cookieConfirm.addEventListener('click',closeCookieNotice);
 document.querySelector('[data-open-cookie-settings]').addEventListener('click',openCookieNotice);
 
 
-// Smooth-scroll internal links without putting a fragment in the address bar.
-document.addEventListener('click', (event) => {
-  const link = event.target.closest('a[data-scroll-target]');
-  if (!link) return;
-  const targetId = link.getAttribute('data-scroll-target');
-  const target = document.getElementById(targetId);
-  if (!target) return;
-  event.preventDefault();
-  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  if (window.location.pathname !== '/') {
-    window.history.pushState({}, '', '/');
-  } else {
-    window.history.replaceState({}, '', '/');
-  }
-});
+// Clean section routes: /over, /samen, /vragen and /aanmelden.
+const sectionRoutes={main:'/main',home:'/',over:'/over',samen:'/samen',vragen:'/vragen',aanmelden:'/aanmelden'};
+const routeTargets={'/main':'main','/':'home','/over':'over','/samen':'samen','/vragen':'vragen','/aanmelden':'aanmelden'};
+function scrollToRoute(path,behavior){const targetId=routeTargets[path]||'home';const target=document.getElementById(targetId);if(target)target.scrollIntoView({behavior:behavior||'smooth',block:'start'});}
+document.addEventListener('click',event=>{const link=event.target.closest('a[data-scroll-target]');if(!link)return;const path=sectionRoutes[link.getAttribute('data-scroll-target')];if(!path)return;event.preventDefault();if(location.pathname!==path)history.pushState({},'',path);scrollToRoute(path,'smooth');});
+window.addEventListener('popstate',()=>scrollToRoute(location.pathname,'smooth'));
+if(routeTargets[location.pathname])window.addEventListener('load',()=>scrollToRoute(location.pathname,'auto'));
