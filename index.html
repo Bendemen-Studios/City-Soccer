@@ -50,7 +50,10 @@
 </div></div></section>
 
 <section class="signup section-pad" id="aanmelden"><div class="container signup-grid"><div class="signup-copy"><div class="section-kicker"><span>04</span> DOE GERUST MEE</div><h2>Een eerste stap<br><span>begint hier.</span></h2><p>Leuk dat je interesse hebt! Laat hieronder je gegevens achter. Je kunt je aanmelden om mee te doen, maar ook aangeven dat je eerst rustig kennis wilt maken.</p><div class="signup-aside"><span>✳</span><p>Je zit nergens direct aan vast. We nemen eerst contact met je op om kennis te maken en je vragen te beantwoorden.</p></div></div>
-<form class="signup-form" id="signup-form">
+<form class="signup-form" id="signup-form" novalidate>
+  <input type="hidden" name="_subject" value="Nieuwe aanmelding Bendemen City Soccer">
+  <input type="hidden" name="_template" value="table">
+  <div class="form-row" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="website">Laat dit veld leeg</label><input id="website" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
   <div class="form-heading"><span>INSCHRIJVING</span><span class="required-note">* Verplicht</span></div>
   <div class="form-row"><label for="name">Voor- en achternaam <b>*</b></label><input id="name" name="name" autocomplete="name" required maxlength="120" placeholder="Hoe mogen we je noemen?"></div>
   <div class="form-pair"><div class="form-row"><label for="email">E-mailadres <b>*</b></label><input id="email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="jij@voorbeeld.nl"></div><div class="form-row"><label for="phone">Telefoonnummer</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="06 12345678"></div></div>
